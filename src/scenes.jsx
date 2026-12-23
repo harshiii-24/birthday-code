@@ -2,7 +2,7 @@ import React,{useEffect,useRef} from 'react';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import config from './birthdayConfig.js';
+import config,{asset} from './birthdayConfig.js';
 import {useVoiceAction} from './VoiceControl.jsx';
 const v=(x,y,z)=>new THREE.Vector3(x,y,z);
 const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
@@ -130,10 +130,10 @@ function cakeBuild({scene,camera,renderer},host,latest){
 function CakeBackup({cut,onCut,onDone}){const [finished,F]=React.useState(false);useEffect(()=>{if(!cut)return;const id=setTimeout(()=>{F(true);onDone?.()},reduceMotion()?100:8650);return()=>clearTimeout(id)},[cut]);return <div className={'cake-photo-scene '+(cut?'is-cutting':'')+(finished?' is-served':'')}>
  <div className="cake-photo-stage">
  <div className="cake-photo-plate" aria-hidden="true"/>
- <img src="/cake-anim/whole.png" className="cake-photo-body whole" alt="Whole tiramisu cake with three candles"/>
- <img src="/cake-anim/cut.png" className="cake-photo-body cut" alt="Tiramisu after cutting"/>
- <div className="cake-slice-travel"><img src="/cake-anim/slice.png" alt="Tiramisu slice"/></div>
- <button aria-label="Cut the tiramisu" disabled={cut} onClick={onCut} className="cake-knife-sprite"><img src="/cake-anim/knife.png" alt="Polished pastry knife with ivory and rose-gold handle"/></button>
+ <img src={asset("cake-anim/whole.png")} className="cake-photo-body whole" alt="Whole tiramisu cake with three candles"/>
+ <img src={asset("cake-anim/cut.png")} className="cake-photo-body cut" alt="Tiramisu after cutting"/>
+ <div className="cake-slice-travel"><img src={asset("cake-anim/slice.png")} alt="Tiramisu slice"/></div>
+ <button aria-label="Cut the tiramisu" disabled={cut} onClick={onCut} className="cake-knife-sprite"><img src={asset("cake-anim/knife.png")} alt="Polished pastry knife with ivory and rose-gold handle"/></button>
  </div></div>}
 function reduceMotion(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
 
@@ -168,5 +168,5 @@ function giftBuild({scene,camera,renderer},host,latest){
  },dispose(){renderer.domElement.removeEventListener('click',pick)}}
 }
 function GiftPhotos({onDone}){const n=config.photos['gift-box'].length;useEffect(()=>{const t=setTimeout(()=>onDone?.(),n*3000+350);return()=>clearTimeout(t)},[]);return <div className="gift-foreground-photos" aria-label="Memories emerging from your gift">{config.photos['gift-box'].map((p,i)=><img key={p} src={p} alt={'Gift memory '+(i+1)} style={{animationDelay:(i*3)+'s'}}/>)}</div>}
-function GiftBackup({open,onOpen,onDone}){const [phase,S]=React.useState(0);useEffect(()=>{if(!open)return;const a=setTimeout(()=>S(1),600),b=setTimeout(()=>S(2),1900);return()=>{clearTimeout(a);clearTimeout(b)}},[open]);return <div className={'gift-backup photographic-fallback phase-'+phase}><button aria-label="Open cube gift box" onClick={onOpen} disabled={open}><img src="/gift-closed.jpg" alt="Royal Rose cube gift box"/><img src="/gift-open.jpg" className="after" alt="Open gift box"/></button>{phase===2&&<GiftPhotos onDone={onDone}/>}</div>}
+function GiftBackup({open,onOpen,onDone}){const [phase,S]=React.useState(0);useEffect(()=>{if(!open)return;const a=setTimeout(()=>S(1),600),b=setTimeout(()=>S(2),1900);return()=>{clearTimeout(a);clearTimeout(b)}},[open]);return <div className={'gift-backup photographic-fallback phase-'+phase}><button aria-label="Open cube gift box" onClick={onOpen} disabled={open}><img src={asset("gift-closed.jpg")} alt="Royal Rose cube gift box"/><img src={asset("gift-open.jpg")} className="after" alt="Open gift box"/></button>{phase===2&&<GiftPhotos onDone={onDone}/>}</div>}
 export function GiftScene({active,open,onOpen,onDone}){const [fail,setFail]=React.useState(false),[revealing,Reveal]=React.useState(false);const [ref]=useScene(giftBuild,active,{open,onOpen,onDone,onReveal:()=>Reveal(true),onError:()=>setFail(true)});return <div ref={ref} className={'three-stage gift-stage '+(revealing?'gift-revealing':'')}>{fail?<GiftBackup open={open} onOpen={onOpen} onDone={onDone}/>:revealing&&<GiftPhotos onDone={onDone}/>}</div>}

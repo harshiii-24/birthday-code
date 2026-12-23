@@ -1,39 +1,41 @@
+export const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 export default {
   "name": "Dharani",
   "photos": {
     "falling-cards": [
-      "/photos/falling-cards/signal-2025-01-19-23-12-38-982.jpg",
-      "/photos/falling-cards/signal-2025-01-20-20-06-07-892-2.jpg",
-      "/photos/falling-cards/signal-2025-01-20-20-06-07-892-3.jpg",
-      "/photos/falling-cards/signal-2025-01-20-20-06-08-400-4.jpg",
-      "/photos/falling-cards/signal-2025-01-20-20-06-08-400-5.jpg"
+      asset("photos/falling-cards/signal-2025-01-19-23-12-38-982.jpg"),
+      asset("photos/falling-cards/signal-2025-01-20-20-06-07-892-2.jpg"),
+      asset("photos/falling-cards/signal-2025-01-20-20-06-07-892-3.jpg"),
+      asset("photos/falling-cards/signal-2025-01-20-20-06-08-400-4.jpg"),
+      asset("photos/falling-cards/signal-2025-01-20-20-06-08-400-5.jpg")
     ],
     "scratch-cards": [
-      "/photos/scratch-cards/signal-2025-01-20-20-06-07-892.jpg",
-      "/photos/scratch-cards/signal-2025-06-02-12-55-18-278-1.jpg",
-      "/photos/scratch-cards/signal-2025-06-02-12-55-18-862.jpg"
+      asset("photos/scratch-cards/signal-2025-01-20-20-06-07-892.jpg"),
+      asset("photos/scratch-cards/signal-2025-06-02-12-55-18-278-1.jpg"),
+      asset("photos/scratch-cards/signal-2025-06-02-12-55-18-862.jpg")
     ],
     "3d-gallery": [
-      "/photos/3d-gallery/01.png",
-      "/photos/3d-gallery/signal-2024-05-15-12-04-52-884.jpg",
-      "/photos/3d-gallery/signal-2024-07-28-21-10-17-240-1.jpg",
-      "/photos/3d-gallery/signal-2024-10-11-09-18-21-436.jpg",
-      "/photos/3d-gallery/signal-2025-03-19-13-49-02-589.jpg",
-      "/photos/3d-gallery/signal-2025-03-28-11-02-28-749-1.jpg",
-      "/photos/3d-gallery/signal-2025-03-28-11-02-29-255.jpg"
+      asset("photos/3d-gallery/01.png"),
+      asset("photos/3d-gallery/signal-2024-05-15-12-04-52-884.jpg"),
+      asset("photos/3d-gallery/signal-2024-07-28-21-10-17-240-1.jpg"),
+      asset("photos/3d-gallery/signal-2024-10-11-09-18-21-436.jpg"),
+      asset("photos/3d-gallery/signal-2025-03-19-13-49-02-589.jpg"),
+      asset("photos/3d-gallery/signal-2025-03-28-11-02-28-749-1.jpg"),
+      asset("photos/3d-gallery/signal-2025-03-28-11-02-29-255.jpg")
     ],
     "gift-box": [
-      "/photos/gift-box/signal-2025-03-28-11-02-30-452-2.jpg",
-      "/photos/gift-box/signal-2025-03-28-11-02-30-452-4.jpg",
-      "/photos/gift-box/signal-2025-03-28-11-02-30-452-5.jpg",
-      "/photos/gift-box/signal-2025-03-28-11-02-30-452-6.jpg",
-      "/photos/gift-box/signal-2025-03-28-11-02-30-452.jpg"
+      asset("photos/gift-box/signal-2025-03-28-11-02-30-452-2.jpg"),
+      asset("photos/gift-box/signal-2025-03-28-11-02-30-452-4.jpg"),
+      asset("photos/gift-box/signal-2025-03-28-11-02-30-452-5.jpg"),
+      asset("photos/gift-box/signal-2025-03-28-11-02-30-452-6.jpg"),
+      asset("photos/gift-box/signal-2025-03-28-11-02-30-452.jpg")
     ]
   },
-  "hero": "/hero.jpg",
-  "finale": "/finale.png",
-  "bouquet": "/bouquet.jpg",
-  "music": "/music/background.mp3",
+  "hero": asset("hero.jpg"),
+  "finale": asset("finale.png"),
+  "bouquet": asset("bouquet.jpg"),
+  "music": asset("music/background.mp3"),
   "messages": [
     "Happy birthday cutest",
     "You are my favourite person",
